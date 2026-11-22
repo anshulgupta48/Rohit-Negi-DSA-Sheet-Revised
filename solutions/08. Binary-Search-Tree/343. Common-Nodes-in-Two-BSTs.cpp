@@ -32,9 +32,9 @@ class Solution {
         vector<int> ans;
         checkNodes(r1, arr1);
         checkNodes(r2, arr2);
-        
         int i = 0;
         int j = 0;
+        
         while(i < arr1.size() && j < arr2.size()) {
             if(arr1[i] == arr2[j]) {
                 ans.push_back(arr1[i]);

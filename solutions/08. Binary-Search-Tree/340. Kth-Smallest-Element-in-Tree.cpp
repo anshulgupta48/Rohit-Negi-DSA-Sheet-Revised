@@ -12,14 +12,14 @@
 
 
 
-void checkNodes(TreeNode* root, vector<int> &ans) {
+void checkNodes(TreeNode* root, vector<int> &arr) {
     if(root == NULL) {
         return;
     }
     
-    checkNodes(root->left, ans);
-    ans.push_back(root->val);
-    checkNodes(root->right, ans);
+    checkNodes(root->left, arr);
+    arr.push_back(root->val);
+    checkNodes(root->right, arr);
 }
 
 int Solution::kthsmallest(TreeNode* A, int B) {
