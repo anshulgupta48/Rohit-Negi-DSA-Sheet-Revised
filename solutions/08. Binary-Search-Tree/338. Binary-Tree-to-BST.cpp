@@ -16,24 +16,24 @@
 
 class Solution {
   public:
-    void checkNodes(Node *root, vector<int> &ans) {
+    void checkNodes(Node *root, vector<int> &arr) {
         if(root == NULL) {
             return;
         }
         
-        checkNodes(root->left, ans);
-        ans.push_back(root->data);
-        checkNodes(root->right, ans);
+        checkNodes(root->left, arr);
+        arr.push_back(root->data);
+        checkNodes(root->right, arr);
     }
     
-    void createBST(Node *root, vector<int> ans, int &index) {
+    void createBST(Node *root, vector<int> arr, int &index) {
         if(root == NULL) {
             return;
         }
         
-        createBST(root->left, ans, index);
-        root->data = ans[index++];
-        createBST(root->right, ans, index);
+        createBST(root->left, arr, index);
+        root->data = arr[index++];
+        createBST(root->right, arr, index);
     }
     
     Node *binaryTreeToBST(Node *root) {
