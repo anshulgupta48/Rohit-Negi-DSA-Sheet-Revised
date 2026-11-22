@@ -16,28 +16,21 @@
 
 class Solution {
   public:
-    vector<int> nodesInRange(Node *root, int low, int high) {
-        vector<int> ans;
-        queue<Node*> q;
-        q.push(root);
-        
-        while(!q.empty()) {
-            Node* currNode = q.front();
-            q.pop();
-            
-            if(currNode->data >= low && currNode->data <= high) {
-                ans.push_back(currNode->data);
-            }
-            
-            if(currNode->left) {
-                q.push(currNode->left);
-            }
-            if(currNode->right) {
-                q.push(currNode->right);
-            }
+    void checkNodes(Node *root, vector<int> &arr, int minValue, int maxValue) {
+        if(root == NULL) {
+            return;
         }
         
-        sort(ans.begin(), ans.end());
+        checkNodes(root->left, arr, minValue, maxValue);
+        if(root->data >= minValue && root->data <= maxValue) {
+            arr.push_back(root->data);
+        }
+        checkNodes(root->right, arr, minValue, maxValue);
+    }
+    
+    vector<int> nodesInRange(Node *root, int low, int high) {
+        vector<int> ans;
+        checkNodes(root, ans, low, high);
         return ans;
     }
 };

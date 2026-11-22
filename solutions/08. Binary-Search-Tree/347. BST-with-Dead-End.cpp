@@ -16,7 +16,7 @@
 
 class Solution {
   public:
-    bool checkDeadEnd(Node *root, int minValue, int maxValue) {
+    bool findDeadEnd(Node *root, int minValue, int maxValue) {
         if(root == NULL) {
             return false;
         }
@@ -24,17 +24,13 @@ class Solution {
             return true;
         }
         
-        bool leftDeadEnd = checkDeadEnd(root->left, minValue, root->data);
-        bool rightDeadEnd = checkDeadEnd(root->left, root->data, maxValue);
+        bool leftDeadEnd = findDeadEnd(root->left, minValue, root->data);
+        bool rightDeadEnd = findDeadEnd(root->right, root->data, maxValue);
         return (leftDeadEnd || rightDeadEnd);
     }
     
     bool isDeadEnd(Node *root) {
-        if(root == NULL) {
-            return true;
-        }
-        
-        bool ans = checkDeadEnd(root, 0, 100001);
+        bool ans = findDeadEnd(root, 0, 100001);
         return ans;
     }
 };

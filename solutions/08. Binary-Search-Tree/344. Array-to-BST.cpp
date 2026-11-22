@@ -17,15 +17,15 @@
 
 class Solution {
   public:
-    Node* createBST(int start, int end, vector<int> arr) {
+    Node* createBST(vector<int> arr, int start, int end) {
         if(start > end) {
             return NULL;
         }
         
         int mid = start + (end-start) / 2;
         Node* root = new Node(arr[mid]);
-        root->left = createBST(start, mid-1, arr);
-        root->right = createBST(mid+1, end, arr);
+        root->left = createBST(arr, start, mid-1);
+        root->right = createBST(arr, mid+1, end);
         return root;
     }
     
@@ -33,6 +33,6 @@ class Solution {
         int n = arr.size();
         int start = 0;
         int end = n-1;
-        return createBST(start, end, arr);
+        return createBST(arr, start, end);
     }
 };
