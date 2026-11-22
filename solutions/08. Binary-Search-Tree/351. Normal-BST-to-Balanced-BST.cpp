@@ -17,31 +17,32 @@
 
 class Solution {
   public:
-    void checkNodes(Node* root, vector<Node*> &arr) {
+    void checkNodes(Node* root, vector<int> &arr) {
         if(root == NULL) {
             return;
         }
         
         checkNodes(root->left, arr);
-        arr.push_back(root);
+        arr.push_back(root->data);
         checkNodes(root->right, arr);
     }
     
-    Node* createBST(int start, int end, vector<Node*> &arr) {
+    Node* createBST(vector<int> arr, int start, int end) {
         if(start > end) {
             return NULL;
         }
         
         int mid = start + (end-start) / 2;
-        arr[mid]->left = createBST(start, mid-1, arr);
-        arr[mid]->right = createBST(mid+1, end, arr);
-        return arr[mid];
+        Node* root = new Node(arr[mid]);
+        root->left = createBST(arr, start, mid-1);
+        root->right = createBST(arr, mid+1, end);
+        return root;
     }
     
     Node* balanceBST(Node* root) {
-        vector<Node*> arr;
+        vector<int> arr;
         checkNodes(root, arr);
         int n = arr.size();
-        return createBST(0, n-1, arr);
+        return createBST(arr, 0, n-1);
     }
 };

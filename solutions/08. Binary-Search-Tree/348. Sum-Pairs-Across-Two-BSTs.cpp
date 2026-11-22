@@ -36,7 +36,6 @@ class Solution {
         
         for(int i = 0; i < arr2.size(); i++) {
             int diff = (x - arr2[i]);
-            
             if(st.find(diff) != st.end()) {
                 count++;
             }
