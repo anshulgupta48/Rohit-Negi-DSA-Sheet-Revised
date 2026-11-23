@@ -1,0 +1,42 @@
+// ******** Given a root binary search tree and an integer x , find the Ceil of x in the tree. Ceil(x) is a number that is either equal to x or is immediately greater than x. If Ceil could not be found, return -1. ********
+
+// <======== Example ========>
+// Input: root = [5, 1, 7, N, 2, N, N, N, 3], x = 3
+// Output: 3
+
+// Input: root = [10, 5, 11, 4, 7, N, N, N, N, N, 8], x = 6
+// Output: 7
+
+
+// Expected Time Complexity ==> O(n)
+// Expected Auxiliary Space ==> O(n)
+
+
+
+
+class Solution {
+  public:
+    void checkNodes(Node* root, vector<int> &arr) {
+        if(root == NULL) {
+            return;
+        }
+        
+        checkNodes(root->left, arr);
+        arr.push_back(root->data);
+        checkNodes(root->right, arr);
+    }
+    
+    int findCeil(Node* root, int x) {
+        vector<int> arr;
+        checkNodes(root, arr);
+        int n = arr.size();
+        
+        for(int i = 0; i < n; i++) {
+            if(arr[i] >= x) {
+                return arr[i];
+            }
+        }
+        
+        return -1;
+    }
+};
