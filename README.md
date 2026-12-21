@@ -14,6 +14,7 @@ solutions/
 └── 06. Queue/
 └── 07. Tree/
 └── 08. Binary-Search-Tree/
+└── 09. Heaps/
 ```
 
 ## Solution Format
